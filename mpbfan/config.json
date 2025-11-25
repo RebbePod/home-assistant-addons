@@ -1,0 +1,25 @@
+{
+  "name": "MPBFan",
+  "version": "1.0.0",
+  "slug": "mpbfan",
+  "description": "Control MacBook fans using mpbfan inside a Home Assistant add-on.",
+  "arch": ["armv7", "armhf", "aarch64", "amd64"],
+  "map": ["config:rw"],
+  "startup": "services",
+  "boot": "auto",
+  "options": { "min_fan": 2000, "max_fan": 6000, "temp_threshold": 55, "poll_interval": 5 },
+  "schema": { "min_fan": "int", "max_fan": "int", "temp_threshold": "int", "poll_interval": "int" },
+  "ports": {},
+  "host_network": false,
+  "host_dbus": false,
+  "privileged": ["SYS_ADMIN","SYS_RAWIO","DAC_OVERRIDE","SYS_RESOURCE","SYS_NICE"],
+  "devices": ["/dev","/sys","/proc"],
+  "environment": {
+    "MIN_FAN": "{{ options.min_fan }}",
+    "MAX_FAN": "{{ options.max_fan }}",
+    "TEMP_THRESHOLD": "{{ options.temp_threshold }}",
+    "POLL_INTERVAL": "{{ options.poll_interval }}"
+  },
+  "map": ["config:rw"],
+  "ingress": false
+}
